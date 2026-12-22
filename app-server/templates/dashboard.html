@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>אזור אישי</title>
+</head>
+
+<body>
+    <h2>שלום {{ user.username }} (ID: {{ user.id }}) | מצב: {{ level }}</h2>
+    <p>אימייל נוכחי: <b>{{ user.email }}</b></p>
+    <p>נקודות: <b>{{ user.credits }}</b></p>
+
+    <h3>שינוי כתובת אימייל (CSRF Target)</h3>
+    <form method="post" action="/update-email">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input name="email" type="email" placeholder="אימייל חדש" required>
+        <button type="submit">עדכן אימייל</button>
+    </form>
+
+    <p><a href="/api/profile/{{ user.id }}" target="_blank">צפייה ב-JSON של הפרופיל שלי (IDOR Target)</a></p>
+    <p><a href="/board">מעבר ללוח ההודעות (XSS Target)</a></p>
+
+    <form method="post" action="/logout"><button type="submit">התנתק</button></form>
+</body>
+
+</html>

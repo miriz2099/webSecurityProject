@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>התחברות</title>
+</head>
+
+<body>
+    <h2>התחברות (מצב אבטחה: {{ level }})</h2>
+    <form method="post" action="/login">
+        <input name="username" placeholder="שם משתמש (למשל alice)" required><br><br>
+        <input name="password" type="password" placeholder="סיסמה (123)" required><br><br>
+        <button type="submit">התחבר</button>
+    </form>
+    <p><a href="/register">אין לך חשבון? הרשמה</a></p>
+</body>
+
+</html>

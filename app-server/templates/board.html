@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>לוח הודעות</title>
+</head>
+
+<body>
+    <h2>לוח הודעות | מצב: {{ level }}</h2>
+    <form method="post" action="/board">
+        <textarea name="content" rows="3" cols="40" placeholder="כתוב הודעה..."></textarea><br>
+        <button type="submit">פרסם</button>
+    </form>
+    <hr>
+    {% for msg in messages %}
+    <div style="border:1px solid #ccc; padding:8px; margin:5px 0;">
+        <strong>{{ msg.author }}:</strong>
+        {% if level == 'secure' %}
+        <span>{{ msg.content }}</span>
+        {% else %}
+        <span>{{ msg.content | safe }}</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+    <p><a href="/dashboard">חזור לאזור האישי</a></p>
+</body>
+
+</html>
